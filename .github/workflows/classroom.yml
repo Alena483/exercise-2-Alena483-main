@@ -1,0 +1,29 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-22.04
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: solution unit tests
+      id: solution-unit-tests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: solution unit tests
+        setup-command: sudo apt-get update && sudo apt-get install -y libpython3.10*
+        command: "./run_tests"
+        timeout: 10
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        SOLUTION-UNIT-TESTS_RESULTS: "${{steps.solution-unit-tests.outputs.result}}"
+      with:
+        runners: solution-unit-tests
