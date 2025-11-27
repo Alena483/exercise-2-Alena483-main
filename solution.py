@@ -58,7 +58,7 @@ class Chessboard:
         return white - black
 
 
-
+ 
 # part 2
 class HandType(Enum):
     RoyalFlush = 1
@@ -75,6 +75,7 @@ class HandType(Enum):
 class Hand:
     """FILL ME: class documentation"""
     def __init__(self, hand):
+        print(1)
         """FILL ME: initialize a Hand object"""
         pass
 
