@@ -2,7 +2,7 @@ from enum import Enum
 
 # part 1
 class Chessboard:
-    """FILL ME: class documentation"""
+    """FILL ME: class documentation 123"""
     def __init__(self, fen):
         """FILL ME: initialize a chessboard object"""
         self.fen = fen
