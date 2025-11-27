@@ -4,7 +4,7 @@ from enum import Enum
 class Chessboard:
     """FILL ME: class documentation 123"""
     def __init__(self, fen):
-        """FILL ME: initialize a chessboard object"""
+        """FILL ME: initialize a chessboard object 12"""
         self.fen = fen
 
     def position(self):
